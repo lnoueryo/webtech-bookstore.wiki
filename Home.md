@@ -233,14 +233,109 @@ Install frontend-framework and backend-framework
 #### 2. コミットの規約
 ##### コミットのタイミング
 [チケット管理](#チケット管理)の[5. チケット細分化の方針](#ticket-5)に記載している項目を目安にしている。その他コミットのタイミングは下記の通り。
-1. バグの修正後
-2. リファクタリング後
-3. ドキュメントの更新後
+1. **バグの修正後**
+2. **リファクタリング後**
+3. **ドキュメントの更新後**
 
 ##### コミットのメッセージ
 
-#### 3. コードレビューのプロセス
-#### 4. マージ要求（Pull Request/Merge Request）のプロセス
+1. **コミットタイトル**:
+   - 何を行ったのか、意味のあるメッセージを記載する
+   - コミットメッセージは命令形で書くことが推奨されてい
+
+2. **詳細な説明**:
+   - なぜその変更が必要だったかを記載する
+
+3. **イシュー番号の参照**:
+   - コミットメッセージの最後にIssue番号を記載する
+
+以下コミットフォーマットの例
+```
+Implement keyword search functionality for product listings #13
+
+This commit adds the backend logic for handling keyword searches in the product listing page. It includes the necessary database queries and controller methods to return search results based on user input. This feature was developed as part of the requirement defined in Issue #13, providing users with the ability to filter products by keywords.
+```
+
+#### 3. プルリクエスト
+1. **タイトル**:
+   - 何を行ったのか、意味のあるメッセージを記載する
+   - コミットメッセージは命令形で書くことが推奨されてい
+
+2. **説明**:
+   - **Background**: この変更がなぜ必要なのか、何を解決するのか。
+   - **Changes**: 具体的な変更点をリストアップする。
+   - **Impact**: この変更がシステムの他の部分に及ぼす影響。
+   - **Testing Procedures**: どのようなテストが行われたのか、または行われるべきか。
+   - **Special Notes**: レビュアーが特に注意するべき点（例: 変更が大きい、特定の環境でのみ発生する問題など）。
+   - **Screenshots**: ユーザーインターフェースの変更がある場合、スクリーンショットを添付して変更前後の違いを視覚的に示す。
+   - **Related Documentation**: この変更に関連するドキュメントへのリンクや、変更によって影響を受けるかもしれない既存のドキュメントの更新がある場合はその情報を提供する。
+   - **Dependencies**: 他のプルリクエストやライブラリに依存している場合はそれを明記する。
+
+以下プルリクエストの例
+```
+
+---
+
+### Title
+Add search functionality to product listing (Closes #13)
+
+### Pull Request Description
+
+**Background**
+Our product listing page lacked the ability for users to search for products by keywords, which made it difficult to find specific items quickly. This feature was highly requested by our users, as indicated in Issue #13.
+
+**Changes**
+- Implemented a new search bar component on the product listing page.
+- Added a search scope to the Product model to handle queries.
+- Created new routes and controller actions to process search requests.
+
+**Impact**
+- Frontend: Product listing page now includes a search bar.
+- Backend: Products controller has a new search action.
+- Database: No direct impact, but an increased query load is expected.
+
+**Testing Procedures**
+- Unit tests were written for the new search scope in the Product model.
+- Integration tests cover the new search functionality end-to-end.
+- Manual testing was performed to ensure the search bar appears and operates as expected on different devices.
+
+**Special Notes**
+Please note that while the current implementation covers basic keyword searching, future enhancements such as autocomplete and advanced filtering options are planned. Merging this PR will require a database index on the product name to optimize search queries.
+
+**Screenshots**
+_Attach images or links to demonstrate UI changes._
+
+**Related Documentation**
+_Link to the updated API documentation or user guides related to this feature._
+
+**Dependencies**
+_No dependencies on other PRs or external libraries._
+
+---
+```
+
+#### 4. コードレビューのプロセス
+<!-- ### コードのレビュー
+
+1. **レビューの必要性**: 変更がレビューを必要とする基準を設定する。
+2. **レビュワーの指定**: レビューを行うべきメンバーや、特定の変更に対するレビュワーの専門性を考慮する。
+3. **レビューのタイムライン**: レビューを受ける期限や、レビューを完了する期限を設ける。
+### コーディング規約
+
+1. **スタイルガイド**: コードのフォーマットや命名規則に関するガイドライン。
+2. **ベストプラクティス**: コーディングのベストプラクティスに従うこと。
+
+### テスト要件
+
+1. **自動テスト**: 新しいコードに対する単体テストや統合テストの追加を義務付ける。
+2. **テストカバレッジ**: 最低限のテストカバレッジを設定する。
+
+### マージの基準
+
+1. **ビルドのパス**: 継続的インテグレーション(CI)ツールでのビルドが成功していること。
+2. **承認要件**: 何人の承認が必要か、どのような承認が必要かを決める。
+3. **マージ戦略**: スカッシュマージやリベースマージなど、マージの方法を決定する。 -->
+
 #### 5. リリース管理のプロセス:
 タグ
 - プロジェクトのバージョンを識別し、リリースの歴史を追跡でき、バージョンの比較が可能
