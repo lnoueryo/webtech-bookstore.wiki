@@ -66,7 +66,10 @@ APIドキュメント: 使用したAPIや、自分で作成したAPIの詳細。
 **API Endpoints (if applicable)**: もし外部のAPIや自分たちが開発したAPIを使用している場合、そのエンドポイントや利用方法を説明するセクションが役立つでしょう。
 **Project Structure**: フォルダや主要なファイルの構造についての簡単な説明が、新しいコントリビューターにとって役立ちます。
 
-これらの提案は、プロジェクトの規模や目的によって異なる場合がありますので、適切に選択してください。
+## Design Documents
+### Mind Map of User Stories
+**Japanese**: https://whimsical.com/web-TrLJYY4fHkDsG5a621Yr7b
+**English**: https://whimsical.com/user-stories-for-online-bookstore-for-web-developers-AzYhfGX5W2Q5RHxdPH3hmM
 
 ---
 
@@ -253,6 +256,15 @@ Install frontend-framework and backend-framework
 Implement keyword search functionality for product listings #13
 
 This commit adds the backend logic for handling keyword searches in the product listing page. It includes the necessary database queries and controller methods to return search results based on user input. This feature was developed as part of the requirement defined in Issue #13, providing users with the ability to filter products by keywords.
+```
+
+もしコミットメッセージを間違って再度コミットしなおしたい場合、以下の順でコマンドを実行する。
+```
+$ git commit --amend -m "Implement keyword search functionality for product listings #13" -m "- This commit adds the backend logic for handling keyword searches in the product listing page"
+```
+
+```
+$ git push --force
 ```
 
 #### 3. プルリクエスト
