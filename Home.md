@@ -23,12 +23,10 @@
 - フロントエンド: Nuxt.js 3.8.0 Vue 3.3.7 Vue Router 4.2.5
 Nuxt.jsの採用理由は、業務経験をはじめ、開発速度の向上、Vueの直感的な構文、公式ドキュメントの明瞭さ、そして柔軟性の高いプログレッシブフレームワークである点が挙げられる。
 - バックエンド: Python 3.11 Django 4.2.6 Poetry 1.6.1
-PythonとDjangoを採用した主な理由は、フロントエンド同様、日常的に業務で使用している経験に加え、Djangoが必要なWeb機能をデフォルトで提供している点である。特に、Djangoの管理画面は開発作業を効率化する大きな要因となります。
-1. **学習曲線**: Poetryの機能豊富さは新しいユーザーにとっては学習曲線が急である可能性があります。
-2. **パフォーマンス**: 依存関係の解決が複雑になると、Poetryは比較的遅くなる可能性があります。
-3. **互換性**: 既存のpip/venvワークフローまたはレガシーシステムとの互換性が低いかもしれません。
+PythonとDjangoを採用した主な理由は、フロントエンド同様、日常的に業務で使用している経験に加え、Djangoが必要なWeb機能をデフォルトで提供している点である。特に、Djangoの管理画面は開発作業を効率化する大きな要因となります。[Poetryのコマンド](https://self-methods.com/python-poetry/)。
 - データベース: MYSQL
 ユーザー管理や商品管理、注文管理などのリレーショナルデータを効率的に管理する必要があるため採用。
+- 開発環境: Docker
 
 ---
 
@@ -43,6 +41,67 @@ PythonとDjangoを採用した主な理由は、フロントエンド同様、�
 
 - **コードスタイルガイド**: 本プロジェクトでのコードの書き方や命名規則に関するガイドラインを提供します。
 - **APIドキュメンテーション**: 各APIエンドポイントの詳細やリクエスト/レスポンスフォーマットについての情報を提供します。
+Wikiに外部APIの使用について記述する際は、クリアで整理されたフォーマットを使用し、各APIの概要、利用理由、使用方法、および関連する制限事項や利点を含めることが重要です。以下にフォーマットの例と、含めるべきキーポイントを示します。
+
+### 外部API
+#### Rakuten Book Search API
+
+1. **概要**:
+   Rakuten Book Search APIは書籍情報を提供するAPIである。
+   リクエストの方法もいくつか用意されており、ある程度必要な書籍情報を提供してくれる。
+
+2. **利用理由**:
+   上記で記載している通り、ある程度必要な書籍情報を提供しており、データの抜けがあまりない。
+   現状書籍情報がないため、DBに保存したり、ユーザーからのリクエストに返すために使用する。
+
+3. **使用方法**:
+   エンドポイント
+   ```
+   https://app.rakuten.co.jp/services/api/BooksTotal/Search/20170404
+   ```
+   パラメーター
+   | name | parameter | type |
+   | ---- | ---- | ---- |
+   | App ID | applicationId | String |
+   | Format version | formatVersion | Int |
+   | Search keywords | keyword | String |
+   | Rakuten Books genre ID | booksGenreId | String |
+   | ISBN code/JANcode | isbnjan | String |
+   | Result page | page | Int |
+   | Sort | sort | String |
+
+   必ずジャンルはコンピューター関連で絞る。
+   ```
+   "child": {
+      "booksGenreId": "001005",
+      "booksGenreName": "パソコン・システム開発",
+      "genreLevel": 2
+   }
+   ```
+4. **制限事項**:
+   特になし。
+
+#### Google Books API
+
+1. **概要**:
+   Google Books APIも書籍情報を提供するAPIである。
+   Rakuten Book Search APIよりも更に情報量が多い反面、最低限必要なバリューが欠けていることがある。
+
+2. **利用理由**:
+   Rakuten Book Search APIで取得できないデータをGoogle Books APIで補完し、DBに保存する。メインはあくまでRakuten Book Search APIを使用する。
+
+3. **使用方法**:
+   エンドポイント
+   ```
+   https://www.googleapis.com/books/v1/volumes
+   ```
+   使用例
+   ```
+   https://www.googleapis.com/books/v1/volumes?q=intitle:悪いコード&startIndex=0&maxResults=40&orderBy=newest&langRestrict=ja
+   ```
+
+4. **制限事項**:
+   特になし。
 
 ---
 
